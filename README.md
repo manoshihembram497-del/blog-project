@@ -30,11 +30,11 @@ Run the Project
 
 Clone the repository:
 
-git clone https://github.com/yourusername/blog-project.git
+git clone https://https://github.com/manoshihembram497-del/blog-project/tree/main/blog_project
 
 Go into the project folder:
 
-cd blog-project
+cd desktop/blog_project
 
 Run migrations:
 
