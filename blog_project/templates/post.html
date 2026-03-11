@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="{% static '/assets/css/main.css' %}" rel="stylesheet">
+</head>
+<style>
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .text {
+        margin-top: 10rem;
+        border: none;
+        padding: 0;
+    }
+
+    .text h3 {
+        font-size: 30px;
+    }
+
+    .comment p {
+        color: #ffffff;
+    }
+
+    .comment h4 {
+        margin-top: 4rem;
+        font-size: 24px;
+    }
+
+    form {
+        padding-block: 2rem;
+    }
+
+    .all-comments {
+        padding: 1rem;
+        border: solid 2px rgba(255, 255, 255, 0);
+        gap: 0.5rem;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-direction: column;
+    }
+
+    @media (width <=767px) {
+        .text {
+            margin-top: 4rem;
+        }
+
+        .comment textarea {
+            width: 100%;
+        }
+    }
+
+    @media (width >=768px) and (width <=1023px) {
+        .text {
+            margin-top: 6rem;
+        }
+
+        .comment textarea {
+            width: 100%;
+        }
+    }
+</style>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="nav">
+                <a href="#" class="logo">LOGO</a>
+                <ul class="nav-links">
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <span>
+                        {% if user.is_authenticated %}
+                        <li><a href="logout">Logout</a></li>
+                        {% else %}
+                        <li><a href="login">Login/SignUp</a></li>
+                        {% endif %}
+                    </span>
+                </ul>
+                <button class="toggle" type="button">Menu</button>
+            </div>
+    </header>
+    <section class="blog">
+        <div class="container">
+            <div class="blog-wrap">
+                <div class="blog-info">
+                    <div class="text">
+                        <h3>{{post.title}}</h3>
+                        <p>{{post.created_at}}</p>
+                        <p>{{post.body}}</p>
+                        <a href="{% url 'index' %}" class="btn">Go back</a>
+                        <a href="{% url 'edit_post' post.id %}" class="btn">Edit Post</a>
+                        <a href="{% url 'delete' post.id%}" class="btn">Delete Post</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="comment">
+        <div class="container">
+            <h4 style="color: #ffffff;">Comments</h4>
+            <form action="{% url 'comment' post.id %}" method="POST">
+                {% csrf_token %}
+                <textarea name="body" placeholder="Comment here" cols="100" rows="2"></textarea> <br>
+                <button type="submit">Save</button>
+            </form>
+            {% for comment in comments %}
+            <div class="all-comments">
+                <p><strong>{{comment.user}}</strong></p>
+                <p>{{comment.body}}</p>
+                <p>{{comment.created_at}}</p>
+            </div>
+            {% empty %}
+            <p style="color: #ffffff;">No comments yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+    <script src="{% static '/js/main.js' %}"></script>
+</body>
+
+</html>

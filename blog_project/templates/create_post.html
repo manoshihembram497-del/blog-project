@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="{% static '/assets/css/main.css' %}" rel="stylesheet" >
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="nav">
+                <a href="#" class="logo">LOGO</a>
+                <ul class="nav-links">
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <span>
+                        {% if user.is_authenticated %}
+                        <li><a href="logout">Logout</a></li>
+                        {% else %}
+                        <li><a href="login">Login/SignUp</a></li>
+                        {% endif %}
+                    </span>
+                </ul>
+                <button class="toggle" type="button">Menu</button>
+            </div>
+    </header>
+
+    <section class="create">
+        <form action="{% url 'create_post' %}" method="POST">
+            {% csrf_token %}
+            <input name="title" type="text" placeholder="Blog Title"/> <br>
+            <textarea name="body" type="text" placeholder="Write about your blog" cols="80" rows="15"></textarea> <br>
+            <button type="submit" class="btn" >Post</button>
+        </form>
+    </section>
+    <script src="{% static '/js/main.js' %}"></script>
+</body>
+
+</html>

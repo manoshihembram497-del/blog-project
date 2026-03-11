@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="{% static '/assets/css/main.css' %}" rel="stylesheet" >
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="nav">
+                <a href="#" class="logo">LOGO</a>
+                <ul class="nav-links">
+                    <li><a href="index">Home</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <span>
+                        {% if user.is_authenticated %}
+                        <li><a href="logout">Logout</a></li>
+                        {% else %}
+                        <li><a href="login">Login/SignUp</a></li>
+                        {% endif %}
+                    </span>
+                </ul>
+                <button class="toggle" type="button">Menu</button>
+            </div>
+    </header>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-wrap">
+                <div class="hero-banner">
+                    <div class="hero-info">
+                        <h2>Your Daily Edit of Fashion & Form</h2>
+                        {% if user.is_authenticated %}
+                        <p>Welcome to Wardrobe Journal, <span>{{user.username}}.</span> We curate timeless fashion stories, blending
+                            minimal style with modern clarity for everyday inspiration</p>
+                            {% else %}
+                            <p>Welcome to <span>Wardrobe Journal {{user.username}},</span> we curate timeless fashion stories, blending
+                            minimal style with modern clarity for everyday inspiration</p>
+                            {% endif %}
+                        <a href="/create_post/{{post.id}}" class="btn">Create Posts</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="blog">
+        <div class="container">
+            <h2>LATEST BLOGS</h2>
+            <div class="blog-wrap">
+                    <div class="blog-info">
+                        {% for post in posts reversed %}
+                        <div class="text">
+                            <h3>{{post.title}}</h3>
+                            <p>{{post.created_at}}</p>
+                            <p>{{post.body|truncatewords:20}}</p>
+                             <a href="{% url 'post' post.id%}" class="btn">Read Post</a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+        </div>
+    </section>
+    <script src="{% static '/js/main.js' %}"></script>
+</body>
+
+</html>
